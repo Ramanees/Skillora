@@ -1,0 +1,62 @@
+<resources>
+    <string-array name="occupation_options">
+        <item>Select Occupation</item>
+        <item>Student</item>
+        <item>Software Engineer</item>
+        <item>Doctor</item>
+        <item>Musician</item>
+        <item>Photographer</item>
+        <item>Artist</item>
+        <item>Career Specialist</item>
+        <item>Other</item>
+    </string-array>
+
+    <string-array name="learning_level_options">
+        <item>Select Learning Level</item>
+        <item>Beginner</item>
+        <item>Intermediate</item>
+        <item>Advanced</item>
+    </string-array>
+
+    <string-array name="yes_no_options">
+        <item>Select Option</item>
+        <item>Yes</item>
+        <item>No</item>
+
+    </string-array>
+
+    <string-array name="skills_to_learn_options">
+        <item>Select Domain</item>
+        <item>Illustration</item>
+        <item>IT &amp; Software</item>
+        <item>Music</item>
+        <item>Photography</item>
+        <item>Health &amp; Fitness</item>
+        <item>Communication</item>
+        <item>Business</item>
+        <item>Personal Development</item>
+    </string-array>
+
+    <string name="skill_to_learn_hint_default">Select Skill to Learn</string>
+    <string name="category_image_description">Image representing a category</string>
+    <string name="back_button_description">Navigate back</string>
+    <string name="search_icon_description">Search</string>
+    <string name="home_description">Home</string>
+    <string name="explore_description">Explore</string>
+    <string name="courses_description">Courses</string>
+    <string name="exchange_description">Exchange</string>
+    <string name="profile_description">Profile</string>
+    <string name="skillora">Skillora</string>
+    <string-array name="default_category_names">
+        <item>Programming</item>
+        <item>Data Science</item>
+        <item>Web Development</item>
+        <item>Mobile Development</item>
+        <item>Cybersecurity</item>
+        <item>Cloud Computing</item>
+        <item>Game Development</item>
+        <item>DevOps</item>
+    </string-array>
+
+
+</resources>
