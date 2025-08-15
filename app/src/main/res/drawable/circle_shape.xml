@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+
+    <!-- Fill color for the circle -->
+    <solid android:color="#E0E0E0" />
+
+    <!-- Optional border -->
+    <stroke
+        android:width="2dp"
+        android:color="#FFFFFF" />
+
+    <!-- Size (not mandatory if used as background of fixed-size ImageView) -->
+    <size
+        android:width="80dp"
+        android:height="80dp" />
+</shape>

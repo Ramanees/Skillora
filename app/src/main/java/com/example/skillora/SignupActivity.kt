@@ -64,12 +64,9 @@ class SignupActivity : AppCompatActivity() {
 
                 if (response.isSuccessful && response.body()?.status == "success") {
                     Toast.makeText(this@SignupActivity, "Signup successful!", Toast.LENGTH_LONG).show()
-                    startActivity(
-                        Intent(
-                            this@SignupActivity,
-                            LoginActivity::class.java
-                        )
-                    )
+                    val intentToPersDetails = Intent(this@SignupActivity, PersDetailsActivity::class.java)
+                    intentToPersDetails.putExtra("email", etEmail.text.toString())
+                    startActivity(intentToPersDetails)
                     finish() // Back to login
                 } else {
                     Toast.makeText(

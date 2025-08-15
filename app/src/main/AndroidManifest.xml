@@ -15,11 +15,34 @@
         android:theme="@style/Theme.Skillora"
         tools:targetApi="31">
         <activity
+            android:name=".PopupSwapActivity"
+            android:exported="false" />
+        <activity
+            android:name=".CourseDetailActivity"
+            android:exported="false" />
+        <activity
+            android:name=".SwapCardActivity"
+            android:exported="false" />
+        <activity
             android:name=".CategoriesActivity"
-            android:exported="true" />
+            android:exported="false" >
+<!--        <intent-filter>-->
+<!--            <action android:name="android.intent.action.MAIN" />-->
+
+
+<!--            <category android:name="android.intent.category.LAUNCHER" />-->
+<!--        </intent-filter>-->
+        </activity>
         <activity
             android:name=".List_of_courses"
-            android:exported="true" />
+            android:exported="false" >
+<!--        <intent-filter>-->
+<!--            <action android:name="android.intent.action.MAIN" />-->
+
+
+<!--            <category android:name="android.intent.category.LAUNCHER" />-->
+<!--        </intent-filter>-->
+        </activity>
         <activity
             android:name=".unswap_card"
             android:exported="false" /> <!-- <activity -->
@@ -36,19 +59,27 @@
             android:exported="false" />
         <activity
             android:name=".MainPageActivity"
-            android:exported="false" />
+            android:exported="false">
+
+<!--             <intent-filter>-->
+<!--             <action android:name="android.intent.action.MAIN" />-->
+
+
+<!--             <category android:name="android.intent.category.LAUNCHER" />-->
+<!--             </intent-filter>-->
+        </activity>
         <activity
             android:name=".PersDetails2Activity"
-            android:exported="true" />
+            android:exported="false" />
         <activity
             android:name=".PersDetailsActivity"
-            android:exported="true" />
+            android:exported="false" />
         <activity
             android:name=".ResetPassActivity"
             android:exported="false" />
         <activity
             android:name=".SignupActivity"
-            android:exported="true" />
+            android:exported="false" />
         <activity
             android:name=".LoginActivity"
             android:exported="true">

@@ -262,7 +262,7 @@ class PersDetails2Activity : AppCompatActivity() {
                     if (jsonResponse.getBoolean("status")) {
                         Toast.makeText(this, jsonResponse.getString("message"), Toast.LENGTH_LONG).show()
                         // On success, navigate to the main page and clear back stack
-                        startActivity(Intent(this, MainPageActivity::class.java).apply {
+                        startActivity(Intent(this, LoginActivity::class.java).apply {
                             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
                         })
                         finish() // Finish this activity

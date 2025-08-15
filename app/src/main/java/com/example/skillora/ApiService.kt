@@ -5,6 +5,9 @@ import retrofit2.Response
 import retrofit2.http.Field
 import retrofit2.http.FormUrlEncoded
 import retrofit2.http.POST
+import retrofit2.Call
+import retrofit2.http.GET
+import retrofit2.http.Query
 
 interface ApiService {
     // Point this to your PHP file (e.g., https://your-domain.com/login.php)
@@ -24,4 +27,15 @@ interface ApiService {
         @Field("phone") phone: String
     ): Response<LoginResponse>  // same structure as login response
 
+    @GET("get_courses_by_category.php")
+    fun getCoursesByCategory(@Query("category") category: String): Call<List<Course>>
+
+
+
+    @GET("get_swap_matches.php")
+    fun getSwapMatches(@Query("email") email: String): Call<List<SwapMatch>>
+
 }
+
+
+

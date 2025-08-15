@@ -103,16 +103,15 @@ class LoginActivity : AppCompatActivity() {
                     // ✅ body.data will now work
                     saveUserToPrefs(body.data.user_id, body.data.user_name, body.data.user_email)
                     Toast.makeText(this, body.message, Toast.LENGTH_SHORT).show()
-                    val intent: Intent = Intent(
-                        this@LoginActivity,
-                        PersDetailsActivity::class.java
-                    )
 
-                    intent.putExtra("email", emailEt.text.toString())
-
-                    // Pass the String value of the email
+                    // --- CORRECTED CODE BLOCK ---
+                    val userEmailFromResponse = body.data.user_email
+                    val intent = Intent(this@LoginActivity, MainPageActivity::class.java).apply {
+                        putExtra("USER_EMAIL", userEmailFromResponse)
+                    }
                     startActivity(intent)
                     finish()
+                    // --- END CORRECTED CODE BLOCK ---
                 } else {
                     Toast.makeText(this, body.message.ifBlank { "Login failed" }, Toast.LENGTH_LONG).show()
                 }
@@ -120,7 +119,6 @@ class LoginActivity : AppCompatActivity() {
             is ApiResult.Error -> {
                 Toast.makeText(this, result.message, Toast.LENGTH_LONG).show()
             }
-
             else -> {
                 Toast.makeText(this, "Network Problem", Toast.LENGTH_LONG).show()
             }

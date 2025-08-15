@@ -19,4 +19,16 @@
     <color name="bottom_nav_selected_text">#FFFFFF</color>
     <color name="bottom_nav_unselected_text">#888888</color>
 
+    <color name="dark_blue">#291A81</color>
+    <color name="light_purple">#D6C9FF</color>
+
+    <!-- Colors specifically for bottom navigation states -->
+
+
+    <color name="vibrant_blue_selected">#FDF90F</color> <!-- This color looks close to the image -->
+
+    <!-- Colors for bottom navigation item tint (always white as per image) -->
+    <color name="bottom_nav_icon_text_color">#FFFFFF</color>
+
+
 </resources>
