@@ -25,7 +25,9 @@
     <!-- Colors specifically for bottom navigation states -->
 
 
-    <color name="vibrant_blue_selected">#FDF90F</color> <!-- This color looks close to the image -->
+    <color name="vibrant_blue_selected">#FDF90F</color>
+    <!-- This color looks close to the image -->
+    <color name="star_yellow">#FFC107</color>
 
     <!-- Colors for bottom navigation item tint (always white as per image) -->
     <color name="bottom_nav_icon_text_color">#FFFFFF</color>

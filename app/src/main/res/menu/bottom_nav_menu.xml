@@ -10,10 +10,6 @@
         android:title="Categories" />
 
     <item
-        android:id="@+id/nav_teach"
-        android:icon="@drawable/ic_teach"
-        android:title="Teach" />
-    <item
         android:id="@+id/nav_swap"
         android:icon="@drawable/ic_swap"
         android:title="Swap" />

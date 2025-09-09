@@ -1,5 +1,6 @@
 package com.example.skillora
 
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
@@ -9,11 +10,9 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.animation.AnimationUtils
-import android.widget.Button
 import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
-import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -21,8 +20,7 @@ import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
-import com.bumptech.glide.Glide
-import com.google.android.material.imageview.ShapeableImageView
+import androidx.recyclerview.widget.RecyclerView
 import kotlinx.parcelize.Parcelize
 import retrofit2.Call
 import retrofit2.Callback
@@ -30,7 +28,9 @@ import retrofit2.Response
 
 @Parcelize
 data class SwapMatch(
+    val course_id: String?,
     val instructor_name: String?,
+    val instructor_id: String?,
     val avatar_url: String?,
     val domain_name: String?,
     val course_name: String?,
@@ -42,9 +42,10 @@ data class SwapMatch(
 
 class MainPageActivity : AppCompatActivity() {
 
-    private lateinit var swapMatchesContainer: LinearLayout
-    private lateinit var userEmail: String
+    // Changed from LinearLayout to RecyclerView
+    private lateinit var swapMatchesRecyclerView: RecyclerView
     private lateinit var popupContainer: FrameLayout
+    private lateinit var loadingContainer: LinearLayout
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -61,81 +62,93 @@ class MainPageActivity : AppCompatActivity() {
                 right = systemBars.right,
                 bottom = systemBars.bottom
             )
-
             val params = popupContainer.layoutParams as ConstraintLayout.LayoutParams
             params.topMargin = systemBars.top
             popupContainer.layoutParams = params
-
             insets
         }
 
-        swapMatchesContainer = findViewById(R.id.swapMatchesContainer)
+        // Find the new RecyclerView
+        swapMatchesRecyclerView = findViewById(R.id.swapMatchesRecyclerView)
+        loadingContainer = findViewById(R.id.loadingContainer)
 
+        // Navigation setup
         val bottomNavContainer = findViewById<LinearLayout>(R.id.included_bottom_nav)
         val exploreIcon: ImageView = bottomNavContainer.findViewById(R.id.navExplore)
+        val swapIcon: ImageView = bottomNavContainer.findViewById(R.id.navSwap)
+        val profileIcon:ImageView=bottomNavContainer.findViewById(R.id.navProfile)
+        val TeachIcon:ImageView=bottomNavContainer.findViewById(R.id.navTeach)
         exploreIcon.setOnClickListener {
-            val intent = Intent(this, CategoriesActivity::class.java)
-            startActivity(intent)
+            startActivity(Intent(this, CategoriesActivity::class.java))
+        }
+        swapIcon.setOnClickListener {
+            startActivity(Intent(this, SwapSendActivity::class.java))
+        }
+        profileIcon.setOnClickListener {
+            startActivity(Intent(this, ProfileActivity::class.java))
+        }
+        TeachIcon.setOnClickListener {
+            startActivity(Intent(this, ScheduleClassActivity::class.java))
         }
 
-        val testUserEmail = "chloe@example.com"
-        if (testUserEmail.isNotEmpty()) {
-            fetchSwapMatches(testUserEmail)
+
+
+        // Fetch matches for the logged-in user
+        val sharedPreferences = getSharedPreferences("skillora_prefs", MODE_PRIVATE)
+        val loggedInEmail = sharedPreferences.getString("user_email", null)
+
+        if (loggedInEmail != null) {
+            fetchSwapMatches(loggedInEmail)
         } else {
-            Toast.makeText(this, "Please set a test email.", Toast.LENGTH_LONG).show()
+            Toast.makeText(this, "Error: Could not find user email. Please log in.", Toast.LENGTH_LONG).show()
         }
     }
 
+
     private fun fetchSwapMatches(email: String) {
+        // --- Show the loading indicator ---
+        loadingContainer.visibility = View.VISIBLE
+        swapMatchesRecyclerView.visibility = View.GONE
+
         RetrofitClient.apiService.getSwapMatches(email).enqueue(object : Callback<List<SwapMatch>> {
             override fun onResponse(call: Call<List<SwapMatch>>, response: Response<List<SwapMatch>>) {
+                // --- Hide the loading indicator ---
+                loadingContainer.visibility = View.GONE
+                swapMatchesRecyclerView.visibility = View.VISIBLE
+
                 if (response.isSuccessful && response.body() != null) {
                     val matches = response.body()!!
-                    if (matches.isNotEmpty()) {
-                        if (matches[0].error != null) {
-                            Toast.makeText(this@MainPageActivity, "Backend Error: ${matches[0].error}", Toast.LENGTH_LONG).show()
-                        } else {
-                            // Call the function, which is now part of the Activity
-                            populateCards(matches)
-                        }
+                    Log.d("MainPageActivity", "Number of matches received from API: ${matches.size}")
+                    if (matches.isNotEmpty() && matches[0].error == null) {
+                        populateCards(matches)
                     } else {
                         Toast.makeText(this@MainPageActivity, "No swap matches found for you.", Toast.LENGTH_SHORT).show()
-                        swapMatchesContainer.removeAllViews()
+                        // If there are no matches, clear the adapter
+                        swapMatchesRecyclerView.adapter = SwapMatchAdapter(emptyList(), {}, {})
                     }
                 } else {
                     Log.e("MainPageActivity", "Failed to load matches: ${response.code()}")
-                    Toast.makeText(this@MainPageActivity, "Failed to load matches. Check your backend.", Toast.LENGTH_LONG).show()
                 }
             }
 
-            // You were missing the onFailure method for the callback
             override fun onFailure(call: Call<List<SwapMatch>>, t: Throwable) {
+                // --- Hide the loading indicator on failure ---
+                loadingContainer.visibility = View.GONE
+                swapMatchesRecyclerView.visibility = View.VISIBLE
+
                 Log.e("MainPageActivity", "Network error: ${t.message}", t)
-                Toast.makeText(this@MainPageActivity, "Network error: Could not connect to server.", Toast.LENGTH_LONG).show()
             }
         })
     }
 
-    // ✅ CORRECT: This function is now a member of MainPageActivity
+    // This function is now completely different and much more efficient.
     private fun populateCards(matches: List<SwapMatch>) {
-        swapMatchesContainer.removeAllViews()
-        val inflater = LayoutInflater.from(this)
-
-        for (match in matches) {
-            val cardView = inflater.inflate(R.layout.card_layout, swapMatchesContainer, false)
-
-            val tvCourseName = cardView.findViewById<TextView>(R.id.tvCourseName)
-            val tvInstructorName = cardView.findViewById<TextView>(R.id.tvInstructorName)
-            // ... find all other views in your card ...
-            val btnSwap = cardView.findViewById<Button>(R.id.btnswap)
-
-            // ... set all the text and image data ...
-            tvCourseName.text = match.course_name
-            tvInstructorName.text = match.instructor_name
-
-            cardView.setOnClickListener {
+        swapMatchesRecyclerView.adapter = SwapMatchAdapter(matches,
+            // Handles clicks on the whole card
+            onCardClicked = { match ->
                 val courseToShow = Course(
-                    course_id = null,
+                    course_id = match.course_id,
+                    instructor_id = match.instructor_id,
                     course_name = match.course_name,
                     domain_name = match.domain_name,
                     instructor_name = match.instructor_name,
@@ -144,24 +157,56 @@ class MainPageActivity : AppCompatActivity() {
                     description = match.description,
                     instructor_profession = "Experience: ${match.experience}"
                 )
-                val intent = Intent(this@MainPageActivity, CourseDetailActivity::class.java)
+                val intent = Intent(this, CourseDetailActivity::class.java)
                 intent.putExtra("EXTRA_COURSE", courseToShow)
                 startActivity(intent)
-            }
+            },
 
-            btnSwap.setOnClickListener {
+            // Handles clicks on the swap button
+            onSwapClicked = { match ->
                 showSwapRequestPopup()
+                sendSwapRequest(match)
             }
-
-            swapMatchesContainer.addView(cardView)
-        }
+        )
     }
+    private fun sendSwapRequest(match: SwapMatch) {
+        val sharedPreferences = getSharedPreferences("skillora_prefs", Context.MODE_PRIVATE)
+        val currentUserId = sharedPreferences.getInt("user_id", -1)
 
-    // ✅ CORRECT: This function is now a member of MainPageActivity
-    private fun showSwapRequestPopup() {
-        if (popupContainer.childCount > 0) {
+        val teacherUserId = match.instructor_id?.toIntOrNull() ?: -1
+        val courseIdOnServer = match.course_id?.toIntOrNull() ?: -1
+
+        if (currentUserId == -1) {
+            Toast.makeText(this, "Error: Could not find your user ID. Please log in again.", Toast.LENGTH_LONG).show()
             return
         }
+        if (teacherUserId == -1 || courseIdOnServer == -1) {
+            Toast.makeText(this, "Error: Course data is invalid.", Toast.LENGTH_LONG).show()
+            return
+        }
+
+        val payload = SwapRequestPayload(
+            senderId = currentUserId,
+            receiverId = teacherUserId,
+            courseId = courseIdOnServer
+        )
+
+        RetrofitClient.apiService.sendSwapRequest(payload).enqueue(object : Callback<Void> {
+            override fun onResponse(call: Call<Void>, response: Response<Void>) {
+                if (response.isSuccessful) {
+                    Toast.makeText(this@MainPageActivity, "Request sent to instructor!", Toast.LENGTH_SHORT).show()
+                } else {
+                    Toast.makeText(this@MainPageActivity, "Server error, please try again.", Toast.LENGTH_SHORT).show()
+                }
+            }
+            override fun onFailure(call: Call<Void>, t: Throwable) {
+                Toast.makeText(this@MainPageActivity, "Network error: ${t.message}", Toast.LENGTH_SHORT).show()
+            }
+        })
+    }
+
+    private fun showSwapRequestPopup() {
+        if (popupContainer.childCount > 0) { return }
         val inflater = LayoutInflater.from(this)
         val popupView = inflater.inflate(R.layout.activity_popup_swap, popupContainer, false)
         popupContainer.addView(popupView)

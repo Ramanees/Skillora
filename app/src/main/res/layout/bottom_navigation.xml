@@ -28,6 +28,7 @@
         android:layout_margin="8dp" />
 
     <ImageView
+        android:id="@+id/navTeach"
         android:layout_width="0dp"
         android:layout_height="25dp"
         android:layout_weight="1"
@@ -36,6 +37,7 @@
         android:layout_margin="8dp" />
 
     <ImageView
+        android:id="@+id/navSwap"
         android:layout_width="0dp"
         android:layout_height="25dp"
         android:layout_weight="1"
@@ -44,6 +46,7 @@
         android:layout_margin="8dp" />
 
     <ImageView
+        android:id="@+id/navProfile"
         android:layout_width="0dp"
         android:layout_height="25dp"
         android:layout_weight="1"

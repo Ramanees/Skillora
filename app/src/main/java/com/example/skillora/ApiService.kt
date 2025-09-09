@@ -6,6 +6,7 @@ import retrofit2.http.Field
 import retrofit2.http.FormUrlEncoded
 import retrofit2.http.POST
 import retrofit2.Call
+import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.Query
 
@@ -34,6 +35,16 @@ interface ApiService {
 
     @GET("get_swap_matches.php")
     fun getSwapMatches(@Query("email") email: String): Call<List<SwapMatch>>
+
+    @POST("create_request.php")
+    fun sendSwapRequest(@Body request: SwapRequestPayload): Call<Void>
+
+    // Function to get received swap requests
+    @GET("get_received_requests.php")
+    fun getReceivedRequests(@Query("user_id") userId: Int): Call<List<SwapRequest>>
+
+    @GET("get_sent_requests.php")
+    fun getSentRequests(@Query("user_id") userId: Int): Call<List<SentRequest>>
 
 }
 
