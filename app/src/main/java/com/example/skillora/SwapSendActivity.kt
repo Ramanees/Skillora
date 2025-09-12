@@ -74,11 +74,7 @@ class SwapSendActivity : AppCompatActivity() {
 
         // Set an OnClickListener to navigate to MainPageActivity
         homeIcon.setOnClickListener {
-            val intent = Intent(this, MainPageActivity::class.java)
-            // Add flags to clear the activity stack and prevent multiple instances of the main page
-            intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
-            startActivity(intent)
-            finish() // Finish CategoriesActivity so the user can't go "back" to it from the main page
+            startActivity(Intent(this, MainPageActivity::class.java))// Finish CategoriesActivity so the user can't go "back" to it from the main page
         }
         val exploreIcon: ImageView = bottomNavContainer.findViewById(R.id.navExplore)
         val swapIcon: ImageView = bottomNavContainer.findViewById(R.id.navSwap)

@@ -108,3 +108,9 @@ data class ReceivedRequest(
     val requestedCourseId: String?
 )
 
+data class SwapResponsePayload(
+    @SerializedName("request_id")
+    val requestId: Int,
+    @SerializedName("new_status")
+    val newStatus: String
+)

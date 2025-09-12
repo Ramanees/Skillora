@@ -33,11 +33,14 @@ class ListOfCoursesActivity : AppCompatActivity() {
     private lateinit var headerTitleTextView: TextView
     private lateinit var tabSendTextView: TextView
     private lateinit var popupContainer: FrameLayout
+    private lateinit var loadingContainer: LinearLayout
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_list_of_courses)
+
+        loadingContainer = findViewById(R.id.loadingContainer)
 
         popupContainer = findViewById(R.id.popup_container)
         val topBar = findViewById<View>(R.id.topSectionContainer)
@@ -103,8 +106,17 @@ class ListOfCoursesActivity : AppCompatActivity() {
     }
 
     private fun fetchAndDisplayCourses(category: String) {
+
+        loadingContainer.visibility = View.VISIBLE
+        coursesRecyclerView.visibility = View.GONE
+
         RetrofitClient.apiService.getCoursesByCategory(category).enqueue(object : Callback<List<Course>> {
             override fun onResponse(call: Call<List<Course>>, response: Response<List<Course>>) {
+
+                loadingContainer.visibility = View.GONE
+                coursesRecyclerView.visibility = View.VISIBLE
+
+
                 if (response.isSuccessful && response.body() != null) {
                     val courses = response.body()!!
                     if (courses.isNotEmpty()) {
@@ -120,6 +132,10 @@ class ListOfCoursesActivity : AppCompatActivity() {
             }
 
             override fun onFailure(call: Call<List<Course>>, t: Throwable) {
+
+                loadingContainer.visibility = View.GONE
+                coursesRecyclerView.visibility = View.VISIBLE
+
                 Log.e("Retrofit", "Network error: ${t.message}", t)
                 Toast.makeText(this@ListOfCoursesActivity, "Network error: ${t.message ?: "Could not connect to server."}", Toast.LENGTH_LONG).show()
             }

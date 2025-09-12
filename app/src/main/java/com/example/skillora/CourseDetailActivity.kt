@@ -1,5 +1,6 @@
 package com.example.skillora
 
+import android.content.Intent
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
@@ -45,6 +46,17 @@ class CourseDetailActivity : AppCompatActivity() {
         // Set the back arrow's click listener
         backArrow.setOnClickListener {
             finish()
+        }
+
+        val scheduleButton: Button = findViewById(R.id.messageBtn)
+
+        // 2. Set a click listener on the button
+        scheduleButton.setOnClickListener {
+            // 3. Create an Intent to navigate to ScheduleClassActivity
+            val intent = Intent(this, ScheduleClassActivity::class.java)
+
+            // 4. Start the new activity
+            startActivity(intent)
         }
 
         // --- The rest of your logic remains the same ---
